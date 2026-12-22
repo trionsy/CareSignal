@@ -26,7 +26,7 @@ CareSignal is a non-contact care layer for older adults who live alone. Three 60
 
 ## Video demo link
 
-`[PUBLIC YOUTUBE OR VIMEO URL]` — must be public, ≤3:00.
+https://youtu.be/l6CU8dWPs2w — public, 2:29.
 
 ## GitHub repository
 

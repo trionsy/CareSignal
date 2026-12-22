@@ -134,4 +134,4 @@ MIT. See `LICENSE`.
 
 ## Demo video
 
-- 2:28 walkthrough: `demo/caresignal_demo.mp4` (public link on the Devpost page). All data shown is simulated.
+- 2:29 walkthrough: <https://youtu.be/l6CU8dWPs2w> (also `demo/caresignal_demo.mp4`). All data shown is simulated.
