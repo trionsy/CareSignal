@@ -10,7 +10,7 @@
 
 ## 1. Problem statement and target users
 
-Millions of older adults live alone. Most of them want to stay in their own home, and most families cannot be there at 3 a.m. The dangerous moments are quiet ones: a fall in the bathroom, a stroke that makes reaching the phone impossible, a breathing problem during sleep, or a day of unusual inactivity after breakfast. The World Health Organization identifies falls as a leading cause of injury among older adults, and the harm is compounded by a **long lie** — remaining on the floor for hours before help arrives.
+Millions of older adults live alone. Most of them want to stay in their own home, and most families cannot be there at 3 a.m. The dangerous moments are quiet ones: a fall in the bathroom, a stroke that makes reaching the phone impossible, a breathing problem during sleep, or a day of unusual inactivity after breakfast. The World Health Organization estimates that falls caused about 842,000 deaths worldwide in 2023, about 71% of them among adults aged 60 and older ([WHO, *Falls*](https://www.who.int/news-room/fact-sheets/detail/falls)). The harm is compounded by a **long lie** — remaining on the floor for hours before help arrives.
 
 Existing options each fail somewhere:
 
@@ -31,6 +31,8 @@ The interface has one job: turn ambiguous sensor evidence into a next step a non
 2. **Detect.** A compact fall classifier runs on the hub. Personal baselines learn the resident's usual wake time, sleep time, night bathroom visits, daytime room changes, breathing and heart rate.
 3. **Fuse.** Six evidence terms produce an inspectable risk score: fall signature, low activity, breathing deviation, heart-rate deviation, night restlessness and room confinement.
 4. **Respond.** The system escalates in order: an in-home voice check, a family notification with a plain-language brief, then a community responder. It stops at the first human response.
+
+**How this differs from existing products.** Non-contact radar care monitoring is not a new category: commercial systems such as Vayyar Care already offer camera-free, audio-free resident monitoring with immediate fall alerts for senior-care facilities ([vayyar.com/care](https://www.vayyar.com/care/)). CareSignal does not claim a new sensing modality or better fall accuracy. Its difference is the **inspectable evidence chain** — fixed, documented fusion weights, per-term contributions and rejected-ADL reasons shown to the caregiver — plus an **escalation path** (voice check → family brief → community responder queue) that stops at the first human response, released as a small open prototype for the Chinese home-care context.
 
 The demo shows six simulated days: a normal day, a night fall with a 25-minute long lie, prolonged daytime inactivity, a nocturnal breathing anomaly, night wandering, and an ADL stress test full of fall-like bending and exercise. The user can play the day at 60×–900×, scrub to any minute, inspect every alert, and acknowledge/escalate it.
 

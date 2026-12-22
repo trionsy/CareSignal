@@ -36,6 +36,10 @@ CareSignal is a non-contact care layer for older adults who live alone. Three 60
 
 HTML, CSS, JavaScript, Python, NumPy, scikit-learn, mmWave signal simulation, edge AI, logistic regression, Qwen, DeepSeek, GLM, Doubao, accessibility, aging-in-place.
 
+## How it differs from existing products
+
+Radar-based care monitoring is an existing category (for example Vayyar Care offers camera-free, audio-free resident monitoring with immediate fall alerts for care facilities). CareSignal does not claim a new sensor or better accuracy. It differs in the inspectable evidence chain — fixed documented fusion weights, per-term contributions and rejected-ADL reasons shown to the caregiver — and in the escalation path (voice check, family brief, community responder queue) that stops at the first human response.
+
 ## Inspiration
 
 Millions of older adults live alone, and the most dangerous moments are quiet: a fall in the bathroom, a stroke that makes it impossible to reach the phone, a breathing problem during sleep. Cameras are refused in the rooms where risk is highest, wearables are forgotten or felt as a stigma, and paid night care is out of reach for most solo households. We wanted a care layer that works without watching, and that gives a family a reason to act rather than a raw sensor graph.

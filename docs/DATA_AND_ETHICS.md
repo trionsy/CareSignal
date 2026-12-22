@@ -35,6 +35,7 @@
 - Negative-control days are labeled as containing no events. Any alert on those days counts as a false positive.
 - Fall-like ADL candidates that cross the model threshold but fail the immobility guard are counted separately as **rejected candidates**, not as false alerts.
 - The annotation sheet is visible in the app (Day timeline → Ground-truth annotation sheet) and in `ground_truth.csv`.
+- The minute-level `fall` feature in `scenarios.json` is written by the simulator's event script, not predicted per minute by the classifier. The logistic regression runs on the 10 Hz radar motion trace at the alert moment (`tracePrediction` in `app.js`, predictions exported in `fall_model.json`). The 4/4 scenario match therefore tests the alert and escalation loop, not per-minute detection accuracy.
 
 ### Limits of the labels
 

@@ -32,6 +32,10 @@ When something looks wrong, the system does not simply sound an alarm. It:
 
 The escalation stops at the first human response.
 
+## How this differs from existing products
+
+Non-contact radar monitoring is an existing category — commercial systems such as [Vayyar Care](https://www.vayyar.com/care/) already offer camera-free, audio-free resident monitoring with immediate fall alerts for care facilities. CareSignal does not claim a new sensing modality or better accuracy. Its difference is the **inspectable evidence chain** (fixed documented fusion weights, per-term contributions, rejected-ADL reasons visible to the caregiver), the **escalation that stops at the first human response**, and a **community-worker response queue** for the Chinese home-care context — all in a small, open, zero-dependency prototype.
+
 ## What is in this repository
 
 | Path | What it is |
