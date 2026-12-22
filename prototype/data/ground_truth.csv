@@ -1,0 +1,5 @@
+scenario,event_id,type,start_iso,end_iso,severity,label_en,label_zh,note_en,note_zh
+fall,fall-1,fall,2026-12-21T02:17:36+08:00,2026-12-21T02:43:00+08:00,critical,Bathroom fall with 25-minute long lie,卫生间跌倒，倒地 25 分钟,"Height 1.42 m -> 0.24 m in 1.4 s, impact 3.4 g, immobile until 02:43.",1.4 秒内高度由 1.42 米降至 0.24 米，冲击 3.4 g，至 02:43 未起身。
+inactivity,inact-1,inactivity,2026-12-21T09:10:00+08:00,2026-12-21T11:40:00+08:00,critical,"Prolonged inactivity, 150 minutes",长时间静止 150 分钟,Last room change 09:10; no kitchen or bathroom visit before 11:40.,最后一次换房间为 09:10；11:40 前未去厨房或卫生间。
+respiratory,resp-1,respiratory,2026-12-21T03:05:00+08:00,2026-12-21T03:23:00+08:00,warning,Sustained tachypnoea during sleep,睡眠中持续呼吸过速,Breathing 26-28/min for 18 minutes vs baseline 14.6/min.,呼吸 26-28 次/分持续 18 分钟，基线 14.6 次/分。
+wandering,wand-1,night_wandering,2026-12-21T01:10:00+08:00,2026-12-21T04:10:00+08:00,warning,Three night-time bathroom trips + wandering,夜间三次起夜并游走,"Visits at 01:10, 02:40, 03:50, plus 12 min in LR/EN at 03:58.",01:10、02:40、03:50 三次起夜，03:58 在客厅/玄关游走 12 分钟。

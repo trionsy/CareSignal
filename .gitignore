@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (not required by this project, but avoid accidental commits)
+node_modules/
+npm-debug.log*
+
+# Local recordings / scratch
+*.mp4
+!demo/caresignal_demo.mp4
+*.mov
+*.wav
+*.webm
+scratch/
+
+# Internal review/audit notes — kept locally, not part of the submission
+docs/WORKER_*.md
+docs/CRITIQUE_*.md
+
+# Internal planning notes
+docs/SUBMISSION_CHECKLIST_zh.md
+docs/REPORT_zh.md

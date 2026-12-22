@@ -1,0 +1,68 @@
+{
+  "name": "CareSignal fall classifier",
+  "version": "1.1.0",
+  "type": "logistic_regression",
+  "trained_on": "synthetic 60 GHz radar features",
+  "not_clinically_validated": true,
+  "features": [
+    "downward_speed_mps",
+    "floor_ratio",
+    "post_impact_immobility_s"
+  ],
+  "feature_labels_en": [
+    "Downward speed (m/s)",
+    "Floor point-cloud ratio",
+    "Post-impact immobility (s)"
+  ],
+  "feature_labels_zh": [
+    "下落速度（米/秒）",
+    "地面点云占比",
+    "落地后静止时长（秒）"
+  ],
+  "mean": [
+    1.155103,
+    0.327972,
+    5.502225
+  ],
+  "scale": [
+    1.157758,
+    0.278152,
+    7.805017
+  ],
+  "coef": [
+    5.597711,
+    4.078566,
+    0.984955
+  ],
+  "intercept": 0.382501,
+  "threshold": 0.7,
+  "metrics": {
+    "test_samples": 973,
+    "precision": 0.9474,
+    "recall": 0.931,
+    "f1": 0.9391,
+    "roc_auc": 0.9947,
+    "confusion_matrix": [
+      [
+        668,
+        15
+      ],
+      [
+        20,
+        270
+      ]
+    ]
+  },
+  "trace_predictions": {
+    "fall": {
+      "features": [
+        3.218,
+        0.95,
+        30.0
+      ],
+      "probability": 1.0
+    }
+  },
+  "notes_en": "Trained on 3,890 synthetic feature vectors from 6 activity classes, including deliberately ambiguous hard cases. Metrics are on a held-out synthetic split, not on real older adults. Height drop and impact are reported to the caregiver for context but are not model inputs.",
+  "notes_zh": "基于 6 类日常动作的 3,890 条模拟特征训练（含刻意加入的难例）；指标来自模拟留出集，并非真实老人数据。高度下降与冲击仅用于向家属展示，不作为模型输入。"
+}

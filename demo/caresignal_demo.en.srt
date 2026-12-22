@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:03,988
+At three a m, a fall in the bathroom is a race against time. For millions of older
+
+2
+00:00:03,988 --> 00:00:07,976
+adults who live alone, nobody is on the night shift. Cameras are refused in the
+
+3
+00:00:07,976 --> 00:00:11,964
+bathroom. Wearables get forgotten or uncharged. And a long lie on the floor is
+
+4
+00:00:11,964 --> 00:00:15,952
+what turns a fall into a permanent loss of independence.
+
+5
+00:00:16,600 --> 00:00:21,849
+CareSignal is a non-contact care layer for solo households. Three sixty gigahertz radar
+
+6
+00:00:21,849 --> 00:00:27,098
+units, one per room, sense presence, motion, breathing and heart rate. No camera. No
+
+7
+00:00:27,098 --> 00:00:32,347
+microphone. No wearable. The raw signal never leaves the home. Only one-minute
+
+8
+00:00:32,347 --> 00:00:34,972
+aggregates and alerts go out.
+
+9
+00:00:35,600 --> 00:00:40,424
+This is a simulated night. Mrs. Lin gets up at two sixteen. The radar sees a one point
+
+10
+00:00:40,424 --> 00:00:45,248
+two meter height drop, a three point four g impact, and then no upright movement. At two
+
+11
+00:00:45,248 --> 00:00:50,072
+twenty, two minutes after the fall, CareSignal raises a critical alert.
+
+12
+00:00:50,700 --> 00:00:54,930
+The family does not get a vague alarm. They get the evidence: the fall probability, the
+
+13
+00:00:54,930 --> 00:00:59,160
+room, the breathing and heart rate, and the radar motion trace that triggered the alert.
+
+14
+00:00:59,160 --> 00:01:03,390
+The classifier is a three feature logistic regression: downward speed, floor ratio, and
+
+15
+00:01:03,390 --> 00:01:07,620
+post impact immobility, chosen because a caregiver can inspect it. A two minute
+
+16
+00:01:07,620 --> 00:01:11,849
+immobility guard rejects bends and sit downs. One click dispatches the community
+
+17
+00:01:11,849 --> 00:01:16,079
+responder, and the escalation stops at the first human response.
+
+18
+00:01:16,700 --> 00:01:20,946
+The same pipeline covers prolonged inactivity, breathing anomalies, and night
+
+19
+00:01:20,946 --> 00:01:25,192
+wandering. Every simulated day is annotated by the generator, and the detector never
+
+20
+00:01:25,192 --> 00:01:29,438
+sees those labels. On six simulated days it matches all four labeled events, raises no
+
+21
+00:01:29,438 --> 00:01:33,684
+false alerts on the two control days, and rejects two fall like activity candidates.
+
+22
+00:01:33,684 --> 00:01:37,930
+That checks the plumbing, not the detector, and it is not a clinical claim.
+
+23
+00:01:38,500 --> 00:01:43,223
+Detection and scoring run on the home hub. The alert relay and the optional narration
+
+24
+00:01:43,223 --> 00:01:47,945
+are the only cloud steps. The fall model is exported as JSON and runs in the browser. A
+
+25
+00:01:47,945 --> 00:01:52,668
+personal baseline learns her usual routine, and six weighted evidence terms produce a
+
+26
+00:01:52,668 --> 00:01:57,391
+risk score that can be audited. Narration is optional. Only structured evidence goes to a
+
+27
+00:01:57,391 --> 00:02:02,113
+China hosted model: Qwen, DeepSeek, GLM or Doubao. No GPT endpoints, and no raw signal
+
+28
+00:02:02,113 --> 00:02:04,475
+ever leaves the home.
+
+29
+00:02:05,100 --> 00:02:09,213
+CareSignal is built for the rooms cameras cannot enter, and the nights nobody is
+
+30
+00:02:09,213 --> 00:02:13,327
+watching. The next step is a pilot with five to ten households through a community care
+
+31
+00:02:13,327 --> 00:02:17,440
+organization, with a clinical advisor and an ethics review. Because aging in place should
+
+32
+00:02:17,440 --> 00:02:19,496
+not depend on someone happening to call.
+
+33
+00:02:20,100 --> 00:02:24,704
+CareSignal. All data is simulated. Not a medical device.

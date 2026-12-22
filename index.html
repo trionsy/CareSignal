@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareSignal · Opening the demo…</title>
+<link rel="canonical" href="prototype/">
+<link rel="icon" href="prototype/assets/favicon.svg" type="image/svg+xml">
+<script>
+  // GitHub Pages entry point. Keep ?scenario=...&t=... so the deterministic
+  // demo links from the README work from the repository root as well.
+  (function () {
+    var q = (location.search || "") + (location.hash || "");
+    if (location.protocol === "file:") {
+      location.replace("prototype/index.html" + q);
+      return;
+    }
+    var dir = location.pathname;
+    if (dir.charAt(dir.length - 1) !== "/") dir += "/";
+    location.replace(dir + "prototype/" + q);
+  })();
+</script>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center;
+    background: #f6f1e7; color: #26433f;
+    font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  p { margin: 0; }
+  a { color: #0f6b62; }
+</style>
+<noscript><meta http-equiv="refresh" content="0; url=prototype/"></noscript>
+</head>
+<body>
+<p>Opening the CareSignal demo… <a href="prototype/">Continue</a></p>
+</body>
+</html>

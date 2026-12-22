@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareSignal — privacy-preserving, non-contact health monitoring for older adults living alone. Simulated hackathon prototype.">
+<title>CareSignal · 安邻智护 — Ambient care for older adults living alone</title>
+<meta name="theme-color" content="#0e7c6b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CareSignal · 安邻智护">
+<meta property="og:description" content="Non-contact mmWave care for older adults living alone. No camera, no microphone, no wearable. Simulated hackathon prototype.">
+<meta property="og:image" content="../screenshots/live_en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44" width="44" height="44">
+        <rect x="1" y="1" width="42" height="42" rx="12" fill="#0e7c6b"/>
+        <path d="M12 28a10 10 0 0 1 20 0" fill="none" stroke="#d9f2ea" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 28a5 5 0 0 1 10 0" fill="none" stroke="#d9f2ea" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="22" cy="29.5" r="2.1" fill="#f4c76a"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>CareSignal <span class="brand-cn">安邻智护</span></h1>
+      <p data-en="Privacy-preserving ambient care for older adults living alone" data-zh="为独居老人提供隐私友好的非接触式看护"></p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="sim-badge" title="Every number in this demo is synthetic.">
+      <span class="pulse-dot"></span>
+      <span data-en="Simulated data · not a medical device" data-zh="模拟数据 · 非医疗器械"></span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" class="tab active" data-view="live">
+    <span data-en="Live" data-zh="实时"></span>
+  </button>
+  <button type="button" class="tab" data-view="timeline">
+    <span data-en="Day timeline" data-zh="全天时间线"></span>
+  </button>
+  <button type="button" class="tab" data-view="alerts">
+    <span data-en="Alerts & response" data-zh="警报与响应"></span>
+    <span class="tab-count" id="alert-tab-count">0</span>
+  </button>
+  <button type="button" class="tab" data-view="model">
+    <span data-en="Model & data" data-zh="模型与数据"></span>
+  </button>
+  <div class="tabs-spacer"></div>
+  <span class="tabs-note" data-en="5 simulated days + 1 ADL stress test" data-zh="5 个模拟日 + 1 个日常动作压力测试"></span>
+</nav>
+
+<div class="app">
+  <aside class="sidebar">
+    <section class="card resident-card" id="resident-card"></section>
+
+    <section class="card scenario-card">
+      <div class="card-head compact">
+        <h2 data-en="Simulation" data-zh="模拟场景"></h2>
+        <span class="mini-tag" data-en="PLAYER" data-zh="播放器"></span>
+      </div>
+      <label class="field-label" for="scenario-select" data-en="Scenario" data-zh="场景"></label>
+      <select id="scenario-select" class="select"></select>
+      <p class="scenario-blurb" id="scenario-blurb"></p>
+
+      <div class="player">
+        <button type="button" id="play-btn" class="play-btn">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span id="play-label" data-en="Play the day" data-zh="播放全天"></span>
+        </button>
+        <div class="speed-group" role="group" aria-label="Playback speed">
+          <button type="button" data-speed="60">60×</button>
+          <button type="button" data-speed="240" class="active">240×</button>
+          <button type="button" data-speed="900">900×</button>
+        </div>
+      </div>
+
+      <div class="scrub">
+        <input type="range" id="time-slider" min="0" max="1439" step="1" value="130">
+        <div class="scrub-labels">
+          <span id="slider-start">00:00</span>
+          <span id="slider-now" class="now">02:10</span>
+          <span id="slider-end">24:00</span>
+        </div>
+      </div>
+
+      <button type="button" id="jump-btn" class="btn btn-ghost btn-wide">
+        <span data-en="Jump to the key moment" data-zh="跳到关键时刻"></span>
+      </button>
+
+      <div class="scenario-note">
+        <span class="info-i">i</span>
+        <p id="scenario-note"></p>
+      </div>
+    </section>
+
+    <section class="card privacy-card">
+      <div class="card-head compact">
+        <h2 data-en="Privacy by design" data-zh="隐私优先设计"></h2>
+        <span class="lock" aria-hidden="true"><svg viewBox="0 0 14 14" width="13" height="13"><rect x="2.5" y="6" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.4 6V4.6a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+      </div>
+      <ul class="privacy-list">
+        <li><span class="tick">✓</span><span data-en="No camera, no microphone, no wearable" data-zh="无摄像头、无麦克风、无可穿戴设备"></span></li>
+        <li><span class="tick">✓</span><span data-en="Raw radar never leaves the home" data-zh="原始雷达数据不出户"></span></li>
+        <li><span class="tick">✓</span><span data-en="Only 1-minute aggregates + alerts are uploaded" data-zh="仅上传分钟级聚合特征与警报"></span></li>
+        <li><span class="tick">✓</span><span data-en="LLM sees structured evidence, never signals" data-zh="大模型只看结构化证据，不看原始信号"></span></li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="main">
+    <!-- ================= LIVE ================= -->
+    <section class="view active" id="view-live">
+      <div class="kpis" id="kpis"></div>
+
+      <div class="live-grid">
+        <div class="live-col">
+          <article class="card floorplan-card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Home, sensed without sight" data-zh="无画面感知的家"></h2>
+                <p class="sub" data-en="60 GHz mmWave radar · point-cloud features only" data-zh="60 GHz 毫米波雷达 · 仅使用点云特征"></p>
+              </div>
+              <div class="room-state" id="room-state"></div>
+            </div>
+            <div class="floorplan-wrap" id="floorplan"></div>
+            <div class="legend-row">
+              <span class="legend"><i class="dot teal"></i><span data-en="Resident" data-zh="老人位置"></span></span>
+              <span class="legend"><i class="dot amber"></i><span data-en="Sensor" data-zh="传感器"></span></span>
+              <span class="legend"><i class="dot slate"></i><span data-en="Last 2 h path" data-zh="近 2 小时路径"></span></span>
+              <span class="legend-note" data-en="Motion is simulated; no video or audio is used." data-zh="动作为模拟数据；不使用任何视频或音频。"></span>
+            </div>
+          </article>
+
+          <article class="card alerts-mini-card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Alerts today" data-zh="今日警报"></h2>
+                <p class="sub" data-en="Escalation stops at the first human response" data-zh="一旦有人响应即停止升级"></p>
+              </div>
+              <button type="button" class="link-btn" data-goto="alerts">
+                <span data-en="Open response view →" data-zh="打开响应视图 →"></span>
+              </button>
+            </div>
+            <div id="alerts-mini"></div>
+          </article>
+
+          <article class="card evidence-card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Why this risk score" data-zh="风险评分依据"></h2>
+                <p class="sub" data-en="Every contribution is inspectable" data-zh="每一项贡献都可追溯"></p>
+              </div>
+              <span class="risk-pill" id="risk-pill"></span>
+            </div>
+            <div id="risk-bars"></div>
+            <p class="chart-foot" data-en="Transparent weighted evidence fusion, not a black box. Weights are fixed and documented." data-zh="透明加权证据融合，非黑箱；权重固定并有文档说明。"></p>
+          </article>
+        </div>
+
+        <div class="right-stack">
+          <article class="card vitals-card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Vital signs, contact-free" data-zh="非接触生命体征"></h2>
+                <p class="sub" data-en="Radar phase estimate · 3-hour window" data-zh="雷达相位估计 · 近 3 小时"></p>
+              </div>
+              <span class="tag" id="sleep-tag"></span>
+            </div>
+            <div class="vital-now" id="vital-now"></div>
+            <div class="chart-block">
+              <div class="chart-title"><span data-en="Breathing" data-zh="呼吸"></span><span class="unit">br/min</span></div>
+              <canvas id="chart-br" height="96"></canvas>
+            </div>
+            <div class="chart-block">
+              <div class="chart-title"><span data-en="Heart rate" data-zh="心率"></span><span class="unit">bpm</span></div>
+              <canvas id="chart-hr" height="96"></canvas>
+            </div>
+            <p class="chart-foot" data-en="Dashed line = 14-day personal baseline. Simulated." data-zh="虚线为 14 天个人基线。模拟数据。"></p>
+          </article>
+
+          <article class="card brief-card">
+            <div class="card-head">
+              <div>
+                <h2 data-en="Caregiver brief" data-zh="家属简报"></h2>
+                <p class="sub" data-en="Grounded in today's evidence" data-zh="基于当日证据生成"></p>
+              </div>
+              <span class="engine-tag" data-en="OFFLINE NARRATION" data-zh="离线生成"></span>
+            </div>
+            <div class="brief-body" id="brief-body"></div>
+            <div class="evidence-chips" id="evidence-chips"></div>
+            <div class="brief-actions">
+              <button type="button" class="btn btn-ghost" id="prompt-btn">
+                <span data-en="Preview LLM prompt" data-zh="查看大模型提示词"></span>
+              </button>
+              <span class="brief-mode" data-en="Qwen / DeepSeek adapter included" data-zh="已内置通义千问 / DeepSeek 适配器"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIMELINE ================= -->
+    <section class="view" id="view-timeline">
+      <div class="card timeline-card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="A day at a glance" data-zh="全天一览"></h2>
+            <p class="sub" id="timeline-sub"></p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="gt-toggle" checked>
+            <span class="switch-track"></span>
+            <span data-en="Show ground-truth annotations" data-zh="显示人工标注真值"></span>
+          </label>
+        </div>
+        <div class="timeline-legend">
+          <span class="legend"><i class="dot teal"></i><span data-en="Breathing" data-zh="呼吸"></span></span>
+          <span class="legend"><i class="dot slate"></i><span data-en="Heart rate" data-zh="心率"></span></span>
+          <span class="legend"><i class="swatch gt-band"></i><span data-en="Labeled event window" data-zh="标注事件区间"></span></span>
+          <span class="legend"><i class="swatch" style="width:2px;height:10px;background:#17201d"></i><span data-en="Playhead" data-zh="播放位置"></span></span>
+        </div>
+        <div class="chart-title big"><span data-en="Breathing rate" data-zh="呼吸频率"></span><span class="unit">br/min · 24 h</span></div>
+        <canvas id="timeline-br" height="140"></canvas>
+        <div class="chart-title big"><span data-en="Heart rate" data-zh="心率"></span><span class="unit">bpm · 24 h</span></div>
+        <canvas id="timeline-hr" height="140"></canvas>
+        <div class="chart-title big"><span data-en="Room occupancy" data-zh="房间占用"></span><span class="unit">24 h</span></div>
+        <canvas id="timeline-rooms" height="132"></canvas>
+        <div class="timeline-now" id="timeline-now"></div>
+      </div>
+
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="Ground-truth annotation sheet" data-zh="真值标注表"></h2>
+              <p class="sub" data-en="Written by the simulator, hidden from the detector" data-zh="由模拟器写入，检测器不可见"></p>
+            </div>
+            <span class="tag" id="annotation-count"></span>
+          </div>
+          <div class="table-wrap" id="annotation-table"></div>
+          <p class="chart-foot" data-en="Negative controls (normal day, ADL stress test) are labeled as containing no events." data-zh="阴性对照（平常日、日常动作压力测试）标注为无事件。"></p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="Detector scoring on this dataset" data-zh="检测器在本数据集上的评分"></h2>
+              <p class="sub" data-en="Scenario-level matching, ±10 min tolerance" data-zh="场景级匹配，±10 分钟容差"></p>
+            </div>
+            <span class="tag warn" data-en="ILLUSTRATIVE" data-zh="示意性"></span>
+          </div>
+          <div id="eval-summary"></div>
+          <div class="table-wrap" id="eval-table"></div>
+          <p class="chart-foot" data-en="Only 6 simulated days and 4 labeled events. This is a functional check, not a clinical evaluation." data-zh="仅 6 个模拟日、4 个标注事件；这是功能检查，不是临床评估。"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= ALERTS ================= -->
+    <section class="view" id="view-alerts">
+      <div class="alerts-layout">
+        <article class="card alerts-list-card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="Response queue" data-zh="响应队列"></h2>
+              <p class="sub" data-en="Sorted by time · simulated response actions" data-zh="按时间排序 · 模拟响应动作"></p>
+            </div>
+            <span class="tag" id="alerts-count-tag"></span>
+          </div>
+          <div id="alerts-list"></div>
+        </article>
+        <article class="card alert-detail-card" id="alert-detail"></article>
+      </div>
+    </section>
+
+    <!-- ================= MODEL ================= -->
+    <section class="view" id="view-model">
+      <article class="card pipeline-card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="System architecture" data-zh="系统架构"></h2>
+            <p class="sub" data-en="Everything except the optional narration layer runs on the home hub" data-zh="除可选的简报生成层外，全部在家庭边缘网关上运行"></p>
+          </div>
+          <span class="tag teal" data-en="EDGE-FIRST" data-zh="边缘优先"></span>
+        </div>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="pipeline-foot">
+          <span class="pill-model">Qwen / DeepSeek / GLM</span>
+          <span data-en="Narration only · structured evidence in, plain language out · no GPT endpoints" data-zh="仅用于简报生成 · 输入结构化证据，输出通俗语言 · 不使用 GPT 接口"></span>
+        </div>
+      </article>
+
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="Fall classifier · model card" data-zh="跌倒分类器 · 模型卡"></h2>
+              <p class="sub" data-en="Logistic regression on 3 radar features · runs in the browser" data-zh="基于 3 个雷达特征的逻辑回归 · 浏览器内运行"></p>
+            </div>
+            <span class="tag" id="model-version"></span>
+          </div>
+          <div class="metric-grid" id="model-metrics"></div>
+          <div class="confusion" id="confusion"></div>
+          <div class="weights" id="weights"></div>
+          <p class="chart-foot" id="model-notes"></p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="Data card" data-zh="数据卡"></h2>
+              <p class="sub" data-en="100% synthetic · reproducible with one script" data-zh="100% 模拟 · 一条脚本即可复现"></p>
+            </div>
+            <span class="tag" data-en="SYNTHETIC" data-zh="模拟数据"></span>
+          </div>
+          <div id="data-card"></div>
+          <div class="file-chips">
+            <span class="file-chip">data/scenarios.json</span>
+            <span class="file-chip">data/ground_truth.csv</span>
+            <span class="file-chip">data/fall_model.json</span>
+          </div>
+          <p class="chart-foot" data-en="Generated 2026-12-22 with seed 20261221. No real person is represented." data-zh="2026-12-22 使用随机种子 20261221 生成。不对应任何真实个人。"></p>
+        </article>
+      </div>
+
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="How the AI is used" data-zh="AI 使用方式"></h2>
+              <p class="sub" data-en="Four layers, each with a job it can actually do" data-zh="四层能力，各司其职"></p>
+            </div>
+          </div>
+          <ol class="ai-list" id="ai-list"></ol>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-en="Limitations & ethics" data-zh="局限与伦理"></h2>
+              <p class="sub" data-en="What this prototype does not claim" data-zh="本原型不作以下声明"></p>
+            </div>
+          </div>
+          <ul class="limits-list" id="limits-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labeledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<footer class="app-foot">
+  <span data-en="CareSignal · ForgeHacks December 2026 · AI for Social Good track" data-zh="CareSignal · ForgeHacks 2026 年 12 月 · AI for Social Good 赛道"></span>
+  <span class="foot-sep">·</span>
+  <span data-en="Hackathon prototype. Not a medical device. All data simulated." data-zh="黑客松原型，非医疗器械，全部数据为模拟。"></span>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

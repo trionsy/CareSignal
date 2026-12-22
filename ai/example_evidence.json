@@ -1,0 +1,56 @@
+{
+  "resident": {
+    "name": "Mrs. Lin",
+    "age": 78,
+    "living_situation": "Lives alone; son in another city; community grid worker 8 minutes away.",
+    "conditions": "Hypertension, mild knee arthritis."
+  },
+  "window": {
+    "start": "02:06",
+    "end": "02:21"
+  },
+  "current": {
+    "room": "Bathroom",
+    "activity": "Standing still",
+    "minutes_in_room": 5,
+    "breathing_rpm": 22.9,
+    "heart_bpm": 103,
+    "asleep": false
+  },
+  "personal_baseline": {
+    "breath_bpm": 14.6,
+    "heart_bpm": 67,
+    "usual_wake": "06:50",
+    "usual_sleep": "22:15",
+    "daytime_room_changes": 21,
+    "night_bathroom_visits": 1.6,
+    "learned_from_days": 14
+  },
+  "risk": {
+    "score": 81,
+    "contributions": [
+      { "term": "fall", "value": 0.76 },
+      { "term": "inact", "value": 0.0 },
+      { "term": "breath", "value": 2.99 },
+      { "term": "hr", "value": 1.14 },
+      { "term": "wander", "value": 0.2 },
+      { "term": "confined", "value": 0.0 }
+    ]
+  },
+  "active_alerts": [
+    {
+      "type": "fall",
+      "time": "02:20",
+      "severity": "critical",
+      "confidence": 0.86,
+      "evidence": [
+        { "label": "Fall model", "value": "86%" },
+        { "label": "Room", "value": "Bathroom" },
+        { "label": "Motion", "value": "0.01" },
+        { "label": "Breathing", "value": "23.4 rpm" },
+        { "label": "Heart rate", "value": "107 bpm" }
+      ]
+    }
+  ],
+  "data_provenance": "100% simulated; not a real person"
+}
